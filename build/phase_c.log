@@ -1,0 +1,114 @@
+[19:37:19] === Phase C: 19 Bilder (Turbo, 8 Steps) ===
+[19:38:04] Stoppe llama-server (PID 34964) …
+[19:38:12] Gate OK — RAM frei
+W1218 19:38:15.819000 35856 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+  0%|          | 0/8 [00:00<?, ?it/s] 12%|█▎        | 1/8 [00:15<01:49, 15.64s/it] 25%|██▌       | 2/8 [00:29<01:26, 14.34s/it] 38%|███▊      | 3/8 [00:42<01:09, 13.95s/it] 50%|█████     | 4/8 [00:56<00:55, 13.78s/it] 62%|██████▎   | 5/8 [01:09<00:40, 13.64s/it] 75%|███████▌  | 6/8 [01:22<00:27, 13.51s/it] 88%|████████▊ | 7/8 [01:35<00:13, 13.41s/it]100%|██████████| 8/8 [01:49<00:00, 13.34s/it]100%|██████████| 8/8 [01:49<00:00, 13.64s/it]
+INFO: Image saved successfully at: /Users/qwen/games/detective-akte/assets/textures/parquet.png
+INFO: Metadata embedded successfully at: /Users/qwen/games/detective-akte/assets/textures/parquet.png
+Peak MLX memory: 5.96 GB
+[19:40:12] OK: parquet.png (120s, peak=5.96 GB)
+W1218 19:40:14.578000 35924 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+  0%|          | 0/8 [00:00<?, ?it/s] 12%|█▎        | 1/8 [00:13<01:36, 13.79s/it] 25%|██▌       | 2/8 [00:26<01:20, 13.42s/it] 38%|███▊      | 3/8 [00:40<01:06, 13.31s/it] 50%|█████     | 4/8 [00:53<00:53, 13.26s/it] 62%|██████▎   | 5/8 [01:06<00:39, 13.23s/it] 75%|███████▌  | 6/8 [01:19<00:26, 13.21s/it] 88%|████████▊ | 7/8 [01:32<00:13, 13.20s/it]100%|██████████| 8/8 [01:46<00:00, 13.19s/it]100%|██████████| 8/8 [01:46<00:00, 13.25s/it]
+INFO: Image saved successfully at: /Users/qwen/games/detective-akte/assets/textures/teppich.png
+INFO: Metadata embedded successfully at: /Users/qwen/games/detective-akte/assets/textures/teppich.png
+Peak MLX memory: 5.96 GB
+[19:42:07] OK: teppich.png (115s, peak=5.96 GB)
+W1218 19:42:09.895000 35946 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+  0%|          | 0/8 [00:00<?, ?it/s] 12%|█▎        | 1/8 [00:13<01:35, 13.70s/it] 25%|██▌       | 2/8 [00:26<01:20, 13.39s/it] 38%|███▊      | 3/8 [00:40<01:06, 13.29s/it] 50%|█████     | 4/8 [00:53<00:52, 13.23s/it] 62%|██████▎   | 5/8 [01:05<00:38, 12.88s/it] 75%|███████▌  | 6/8 [01:17<00:25, 12.66s/it] 88%|████████▊ | 7/8 [01:29<00:12, 12.53s/it]100%|██████████| 8/8 [01:42<00:00, 12.44s/it]100%|██████████| 8/8 [01:42<00:00, 12.77s/it]
+INFO: Image saved successfully at: /Users/qwen/games/detective-akte/assets/textures/vertafelung.png
+INFO: Metadata embedded successfully at: /Users/qwen/games/detective-akte/assets/textures/vertafelung.png
+Peak MLX memory: 6.10 GB
+[19:43:58] OK: vertafelung.png (111s, peak=6.10 GB)
+W1218 19:44:00.788000 35987 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+  0%|          | 0/8 [00:00<?, ?it/s] 12%|█▎        | 1/8 [00:12<01:29, 12.72s/it] 25%|██▌       | 2/8 [00:24<01:14, 12.43s/it] 38%|███▊      | 3/8 [00:37<01:01, 12.34s/it] 50%|█████     | 4/8 [00:49<00:49, 12.30s/it] 62%|██████▎   | 5/8 [01:01<00:36, 12.27s/it] 75%|███████▌  | 6/8 [01:13<00:24, 12.26s/it] 88%|████████▊ | 7/8 [01:26<00:12, 12.25s/it]100%|██████████| 8/8 [01:38<00:00, 12.24s/it]100%|██████████| 8/8 [01:38<00:00, 12.29s/it]
+INFO: Image saved successfully at: /Users/qwen/games/detective-akte/assets/textures/pergament.png
+INFO: Metadata embedded successfully at: /Users/qwen/games/detective-akte/assets/textures/pergament.png
+Peak MLX memory: 6.10 GB
+[19:45:45] OK: pergament.png (107s, peak=6.10 GB)
+W1218 19:45:47.680000 36085 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+  0%|          | 0/8 [00:00<?, ?it/s] 12%|█▎        | 1/8 [00:07<00:52,  7.44s/it] 25%|██▌       | 2/8 [00:13<00:41,  6.88s/it] 38%|███▊      | 3/8 [00:20<00:33,  6.70s/it] 50%|█████     | 4/8 [00:26<00:26,  6.62s/it] 62%|██████▎   | 5/8 [00:33<00:19,  6.57s/it] 75%|███████▌  | 6/8 [00:39<00:13,  6.55s/it] 88%|████████▊ | 7/8 [00:46<00:06,  6.53s/it]100%|██████████| 8/8 [00:52<00:00,  6.52s/it]100%|██████████| 8/8 [00:52<00:00,  6.61s/it]
+INFO: Image saved successfully at: /Users/qwen/games/detective-akte/assets/portraits/archivar.png
+INFO: Metadata embedded successfully at: /Users/qwen/games/detective-akte/assets/portraits/archivar.png
+Peak MLX memory: 6.10 GB
+[19:46:44] OK: archivar.png (59s, peak=6.10 GB)
+W1218 19:46:46.477000 36104 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+  0%|          | 0/8 [00:00<?, ?it/s] 12%|█▎        | 1/8 [00:07<00:49,  7.13s/it] 25%|██▌       | 2/8 [00:13<00:40,  6.75s/it] 38%|███▊      | 3/8 [00:20<00:33,  6.63s/it] 50%|█████     | 4/8 [00:26<00:26,  6.57s/it] 62%|██████▎   | 5/8 [00:33<00:19,  6.54s/it] 75%|███████▌  | 6/8 [00:39<00:13,  6.53s/it] 88%|████████▊ | 7/8 [00:46<00:06,  6.51s/it]100%|██████████| 8/8 [00:52<00:00,  6.51s/it]100%|██████████| 8/8 [00:52<00:00,  6.57s/it]
+INFO: Image saved successfully at: /Users/qwen/games/detective-akte/assets/portraits/historiker.png
+INFO: Metadata embedded successfully at: /Users/qwen/games/detective-akte/assets/portraits/historiker.png
+Peak MLX memory: 6.10 GB
+[19:47:42] OK: historiker.png (58s, peak=6.10 GB)
+W1218 19:47:44.837000 36122 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+  0%|          | 0/8 [00:00<?, ?it/s] 12%|█▎        | 1/8 [00:07<00:50,  7.18s/it] 25%|██▌       | 2/8 [00:13<00:40,  6.78s/it] 38%|███▊      | 3/8 [00:20<00:33,  6.65s/it] 50%|█████     | 4/8 [00:26<00:26,  6.59s/it] 62%|██████▎   | 5/8 [00:33<00:19,  6.67s/it] 75%|███████▌  | 6/8 [00:40<00:13,  6.66s/it] 88%|████████▊ | 7/8 [00:46<00:06,  6.62s/it]100%|██████████| 8/8 [00:53<00:00,  6.64s/it]100%|██████████| 8/8 [00:53<00:00,  6.67s/it]
+INFO: Image saved successfully at: /Users/qwen/games/detective-akte/assets/portraits/typograf.png
+INFO: Metadata embedded successfully at: /Users/qwen/games/detective-akte/assets/portraits/typograf.png
+Peak MLX memory: 5.86 GB
+[19:48:42] OK: typograf.png (60s, peak=5.86 GB)
+W1218 19:48:44.069000 36166 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+  0%|          | 0/8 [00:00<?, ?it/s] 12%|█▎        | 1/8 [00:07<00:51,  7.40s/it] 25%|██▌       | 2/8 [00:13<00:41,  6.88s/it] 38%|███▊      | 3/8 [00:20<00:33,  6.71s/it] 50%|█████     | 4/8 [00:26<00:26,  6.63s/it] 62%|██████▎   | 5/8 [00:33<00:19,  6.59s/it] 75%|███████▌  | 6/8 [00:39<00:13,  6.56s/it] 88%|████████▊ | 7/8 [00:46<00:06,  6.55s/it]100%|██████████| 8/8 [00:52<00:00,  6.53s/it]100%|██████████| 8/8 [00:52<00:00,  6.62s/it]
+INFO: Image saved successfully at: /Users/qwen/games/detective-akte/assets/portraits/zeuge.png
+INFO: Metadata embedded successfully at: /Users/qwen/games/detective-akte/assets/portraits/zeuge.png
+Peak MLX memory: 5.81 GB
+[19:49:41] OK: zeuge.png (59s, peak=5.81 GB)
+W1218 19:49:43.059000 36191 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+  0%|          | 0/8 [00:00<?, ?it/s] 12%|█▎        | 1/8 [00:07<00:50,  7.28s/it] 25%|██▌       | 2/8 [00:13<00:40,  6.83s/it] 38%|███▊      | 3/8 [00:20<00:33,  6.69s/it] 50%|█████     | 4/8 [00:26<00:26,  6.62s/it] 62%|██████▎   | 5/8 [00:33<00:19,  6.58s/it] 75%|███████▌  | 6/8 [00:39<00:13,  6.56s/it] 88%|████████▊ | 7/8 [00:46<00:06,  6.54s/it]100%|██████████| 8/8 [00:52<00:00,  6.54s/it]100%|██████████| 8/8 [00:52<00:00,  6.61s/it]
+INFO: Image saved successfully at: /Users/qwen/games/detective-akte/assets/portraits/detective.png
+INFO: Metadata embedded successfully at: /Users/qwen/games/detective-akte/assets/portraits/detective.png
+Peak MLX memory: 5.81 GB
+[19:50:39] OK: detective.png (58s, peak=5.81 GB)
+W1218 19:50:41.938000 36212 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+  0%|          | 0/8 [00:00<?, ?it/s] 12%|█▎        | 1/8 [00:07<00:50,  7.28s/it] 25%|██▌       | 2/8 [00:13<00:40,  6.83s/it] 38%|███▊      | 3/8 [00:20<00:33,  6.69s/it] 50%|█████     | 4/8 [00:26<00:26,  6.62s/it] 62%|██████▎   | 5/8 [00:33<00:19,  6.58s/it] 75%|███████▌  | 6/8 [00:39<00:13,  6.56s/it] 88%|████████▊ | 7/8 [00:46<00:06,  6.54s/it]100%|██████████| 8/8 [00:52<00:00,  6.53s/it]100%|██████████| 8/8 [00:52<00:00,  6.61s/it]
+INFO: Image saved successfully at: /Users/qwen/games/detective-akte/assets/clues/grundloge.png
+INFO: Metadata embedded successfully at: /Users/qwen/games/detective-akte/assets/clues/grundloge.png
+Peak MLX memory: 5.96 GB
+[19:51:39] OK: grundloge.png (60s, peak=5.96 GB)
+W1218 19:51:41.109000 36229 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+  0%|          | 0/8 [00:00<?, ?it/s] 12%|█▎        | 1/8 [00:07<00:52,  7.43s/it] 25%|██▌       | 2/8 [00:13<00:41,  6.89s/it] 38%|███▊      | 3/8 [00:20<00:33,  6.76s/it] 50%|█████     | 4/8 [00:27<00:26,  6.66s/it] 62%|██████▎   | 5/8 [00:33<00:19,  6.60s/it] 75%|███████▌  | 6/8 [00:40<00:13,  6.57s/it] 88%|████████▊ | 7/8 [00:46<00:06,  6.54s/it]100%|██████████| 8/8 [00:53<00:00,  6.53s/it]100%|██████████| 8/8 [00:53<00:00,  6.63s/it]
+INFO: Image saved successfully at: /Users/qwen/games/detective-akte/assets/clues/bulle.png
+INFO: Metadata embedded successfully at: /Users/qwen/games/detective-akte/assets/clues/bulle.png
+Peak MLX memory: 5.96 GB
+[19:52:38] OK: bulle.png (59s, peak=5.96 GB)
+W1218 19:52:40.630000 36278 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+  0%|          | 0/8 [00:00<?, ?it/s] 12%|█▎        | 1/8 [00:07<00:51,  7.42s/it] 25%|██▌       | 2/8 [00:13<00:41,  6.88s/it] 38%|███▊      | 3/8 [00:20<00:33,  6.71s/it] 50%|█████     | 4/8 [00:26<00:26,  6.62s/it] 62%|██████▎   | 5/8 [00:33<00:19,  6.58s/it] 75%|███████▌  | 6/8 [00:39<00:13,  6.55s/it] 88%|████████▊ | 7/8 [00:46<00:06,  6.53s/it]100%|██████████| 8/8 [00:52<00:00,  6.52s/it]100%|██████████| 8/8 [00:52<00:00,  6.61s/it]
+INFO: Image saved successfully at: /Users/qwen/games/detective-akte/assets/clues/joseph2.png
+INFO: Metadata embedded successfully at: /Users/qwen/games/detective-akte/assets/clues/joseph2.png
+Peak MLX memory: 5.96 GB
+[19:53:37] OK: joseph2.png (59s, peak=5.96 GB)
+W1218 19:53:39.903000 36305 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+  0%|          | 0/8 [00:00<?, ?it/s] 12%|█▎        | 1/8 [00:07<00:51,  7.33s/it] 25%|██▌       | 2/8 [00:13<00:41,  6.84s/it] 38%|███▊      | 3/8 [00:20<00:33,  6.68s/it] 50%|█████     | 4/8 [00:26<00:26,  6.62s/it] 62%|██████▎   | 5/8 [00:33<00:19,  6.60s/it] 75%|███████▌  | 6/8 [00:39<00:13,  6.58s/it] 88%|████████▊ | 7/8 [00:46<00:06,  6.60s/it]100%|██████████| 8/8 [00:53<00:00,  6.62s/it]100%|██████████| 8/8 [00:53<00:00,  6.66s/it]
+INFO: Image saved successfully at: /Users/qwen/games/detective-akte/assets/clues/barruel.png
+INFO: Metadata embedded successfully at: /Users/qwen/games/detective-akte/assets/clues/barruel.png
+Peak MLX memory: 5.96 GB
+[19:54:37] OK: barruel.png (60s, peak=5.96 GB)
+W1218 19:54:39.742000 36350 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+  0%|          | 0/8 [00:00<?, ?it/s] 12%|█▎        | 1/8 [00:07<00:54,  7.84s/it] 25%|██▌       | 2/8 [00:14<00:42,  7.08s/it] 38%|███▊      | 3/8 [00:20<00:34,  6.86s/it] 50%|█████     | 4/8 [00:27<00:26,  6.73s/it] 62%|██████▎   | 5/8 [00:34<00:19,  6.66s/it] 75%|███████▌  | 6/8 [00:40<00:13,  6.61s/it] 88%|████████▊ | 7/8 [00:47<00:06,  6.57s/it]100%|██████████| 8/8 [00:53<00:00,  6.55s/it]100%|██████████| 8/8 [00:53<00:00,  6.69s/it]
+INFO: Image saved successfully at: /Users/qwen/games/detective-akte/assets/clues/robison.png
+INFO: Metadata embedded successfully at: /Users/qwen/games/detective-akte/assets/clues/robison.png
+Peak MLX memory: 5.96 GB
+[19:55:37] OK: robison.png (60s, peak=5.96 GB)
+W1218 19:55:39.698000 36380 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+  0%|          | 0/8 [00:00<?, ?it/s] 12%|█▎        | 1/8 [00:07<00:51,  7.43s/it] 25%|██▌       | 2/8 [00:13<00:41,  6.88s/it] 38%|███▊      | 3/8 [00:20<00:33,  6.71s/it] 50%|█████     | 4/8 [00:26<00:26,  6.62s/it] 62%|██████▎   | 5/8 [00:33<00:19,  6.58s/it] 75%|███████▌  | 6/8 [00:39<00:13,  6.55s/it] 88%|████████▊ | 7/8 [00:46<00:06,  6.53s/it]100%|██████████| 8/8 [00:52<00:00,  6.52s/it]100%|██████████| 8/8 [00:52<00:00,  6.61s/it]
+INFO: Image saved successfully at: /Users/qwen/games/detective-akte/assets/clues/humanum.png
+INFO: Metadata embedded successfully at: /Users/qwen/games/detective-akte/assets/clues/humanum.png
+Peak MLX memory: 5.96 GB
+[19:56:37] OK: humanum.png (60s, peak=5.96 GB)
+W1218 19:56:39.087000 36404 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+  0%|          | 0/8 [00:00<?, ?it/s] 12%|█▎        | 1/8 [00:07<00:51,  7.42s/it] 25%|██▌       | 2/8 [00:13<00:41,  6.88s/it] 38%|███▊      | 3/8 [00:20<00:33,  6.71s/it] 50%|█████     | 4/8 [00:26<00:26,  6.63s/it] 62%|██████▎   | 5/8 [00:33<00:19,  6.58s/it] 75%|███████▌  | 6/8 [00:39<00:13,  6.55s/it] 88%|████████▊ | 7/8 [00:46<00:06,  6.54s/it]100%|██████████| 8/8 [00:52<00:00,  6.52s/it]100%|██████████| 8/8 [00:52<00:00,  6.62s/it]
+INFO: Image saved successfully at: /Users/qwen/games/detective-akte/assets/clues/protokolle.png
+INFO: Metadata embedded successfully at: /Users/qwen/games/detective-akte/assets/clues/protokolle.png
+Peak MLX memory: 5.96 GB
+[19:57:36] OK: protokolle.png (59s, peak=5.96 GB)
+W1218 19:57:38.366000 36426 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+  0%|          | 0/8 [00:00<?, ?it/s] 12%|█▎        | 1/8 [00:07<00:52,  7.45s/it] 25%|██▌       | 2/8 [00:13<00:41,  6.89s/it] 38%|███▊      | 3/8 [00:20<00:33,  6.71s/it] 50%|█████     | 4/8 [00:26<00:26,  6.63s/it] 62%|██████▎   | 5/8 [00:33<00:19,  6.58s/it] 75%|███████▌  | 6/8 [00:39<00:13,  6.55s/it] 88%|████████▊ | 7/8 [00:46<00:06,  6.54s/it]100%|██████████| 8/8 [00:52<00:00,  6.52s/it]100%|██████████| 8/8 [00:52<00:00,  6.62s/it]
+INFO: Image saved successfully at: /Users/qwen/games/detective-akte/assets/clues/taxil.png
+INFO: Metadata embedded successfully at: /Users/qwen/games/detective-akte/assets/clues/taxil.png
+Peak MLX memory: 5.96 GB
+[19:58:35] OK: taxil.png (59s, peak=5.96 GB)
+W1218 19:58:37.743000 36452 torch/distributed/elastic/multiprocessing/redirects.py:35] NOTE: Redirects are currently not supported in MacOs.
+  0%|          | 0/8 [00:00<?, ?it/s] 12%|█▎        | 1/8 [00:07<00:52,  7.43s/it] 25%|██▌       | 2/8 [00:13<00:41,  6.88s/it] 38%|███▊      | 3/8 [00:20<00:33,  6.71s/it] 50%|█████     | 4/8 [00:26<00:26,  6.62s/it] 62%|██████▎   | 5/8 [00:33<00:19,  6.58s/it] 75%|███████▌  | 6/8 [00:39<00:13,  6.55s/it] 88%|████████▊ | 7/8 [00:46<00:06,  6.53s/it]100%|██████████| 8/8 [00:52<00:00,  6.52s/it]100%|██████████| 8/8 [00:52<00:00,  6.62s/it]
+INFO: Image saved successfully at: /Users/qwen/games/detective-akte/assets/clues/sruendebock.png
+INFO: Metadata embedded successfully at: /Users/qwen/games/detective-akte/assets/clues/sruendebock.png
+Peak MLX memory: 5.96 GB
+[19:59:34] OK: sruendebock.png (59s, peak=5.96 GB)
+[19:59:34] === Batch abgeschlossen ===
+[19:59:35] === Lade Assistenten-Modell (llama-server, Port 8080) neu … ===
+[19:59:50] llama-server läuft wieder (Port 8080) ✓

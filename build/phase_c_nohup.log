@@ -1,0 +1,24 @@
+[19:37:19] === Phase C: 19 Bilder (Turbo, 8 Steps) ===
+[19:38:04] Stoppe llama-server (PID 34964) …
+[19:38:12] Gate OK — RAM frei
+[19:40:12] OK: parquet.png (120s, peak=5.96 GB)
+[19:42:07] OK: teppich.png (115s, peak=5.96 GB)
+[19:43:58] OK: vertafelung.png (111s, peak=6.10 GB)
+[19:45:45] OK: pergament.png (107s, peak=6.10 GB)
+[19:46:44] OK: archivar.png (59s, peak=6.10 GB)
+[19:47:42] OK: historiker.png (58s, peak=6.10 GB)
+[19:48:42] OK: typograf.png (60s, peak=5.86 GB)
+[19:49:41] OK: zeuge.png (59s, peak=5.81 GB)
+[19:50:39] OK: detective.png (58s, peak=5.81 GB)
+[19:51:39] OK: grundloge.png (60s, peak=5.96 GB)
+[19:52:38] OK: bulle.png (59s, peak=5.96 GB)
+[19:53:37] OK: joseph2.png (59s, peak=5.96 GB)
+[19:54:37] OK: barruel.png (60s, peak=5.96 GB)
+[19:55:37] OK: robison.png (60s, peak=5.96 GB)
+[19:56:37] OK: humanum.png (60s, peak=5.96 GB)
+[19:57:36] OK: protokolle.png (59s, peak=5.96 GB)
+[19:58:35] OK: taxil.png (59s, peak=5.96 GB)
+[19:59:34] OK: sruendebock.png (59s, peak=5.96 GB)
+[19:59:34] === Batch abgeschlossen ===
+[19:59:35] === Lade Assistenten-Modell (llama-server, Port 8080) neu … ===
+[19:59:50] llama-server läuft wieder (Port 8080) ✓
