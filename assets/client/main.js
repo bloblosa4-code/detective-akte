@@ -4,6 +4,7 @@ import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { buildWorld } from "./world.js";
 import { initGame } from "./game.js";
 import * as UI from "./ui.js";
+import { initTouchControls, detectTouch } from "./touch.js";
 
 const CHARACTERS = ["detective", "archivar", "historiker", "typograf", "zeuge"];
 const PROPS = ["bookshelf", "desk", "chair", "reading_stand", "cabinet", "printing_press",
@@ -16,6 +17,13 @@ const PROPS = ["bookshelf", "desk", "chair", "reading_stand", "cabinet", "printi
   "fireplace", "column", "wall_sconce", "rug_round"];
 
 async function boot() {
+  // --- Touch-Geraet erkennen (iPad/Handy): steuert CSS + Tastatur-Ersatz-Buttons ---
+  if (detectTouch()) {
+    document.body.classList.add("touch");
+    const hint = document.getElementById("dialog-hint");
+    if (hint) hint.textContent = "👆 Tippen — Weiter ▸";
+  }
+
   // --- Renderer ---
   const canvas = document.getElementById("scene");
   let renderer;
@@ -70,11 +78,12 @@ async function boot() {
   const world = buildWorld(scene, models);
   const game = initGame(THREE, renderer, scene, camera, models, world, models);
   window.__game = game; // Debug-Handle (Test/Spielentwicklung)
+  if (document.body.classList.contains("touch")) initTouchControls(game);   // iPad/Handy: Joystick + Akt-Taste
 
   // --- HUD-Verdrahtung ---
   document.getElementById("akte-btn").onclick = () => { UI.SFX.click(); UI.showAkte(game.G.found); };
   document.getElementById("akte-close").onclick = () => { UI.SFX.click(); document.getElementById("akte-overlay").classList.add("hidden"); };
-  document.getElementById("clue-close").onclick = () => { UI.SFX.click(); UI.hideClueCard(); };
+  document.getElementById("clue-close").onclick = () => { UI.SFX.click(); game.closeClue(); };
   document.getElementById("help-btn").onclick = () => { UI.SFX.click(); UI.showHelp(true); };
   document.getElementById("help-close").onclick = () => { UI.SFX.click(); UI.showHelp(false); };
   document.getElementById("sound-btn").onclick = (e) => {

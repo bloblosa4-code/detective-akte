@@ -14,6 +14,25 @@ const SFX = (() => {
     if (ctx.state === "suspended") ctx.resume();
     return !muted;
   }
+  // iOS/Safari lassen HTML-Audio erst zu, wenn einmal in einer echten Nutzeraktion
+  // gespielt wurde. Ein winziger stiller Clip im ersten Klick aktiviert das dauerhaft.
+  let mediaUnlocked = false;
+  function silentWavUri() {
+    const sr = 8000, n = Math.floor(sr * 0.1);           // 0.1 s Stille
+    const buf = new ArrayBuffer(44 + n * 2), dv = new DataView(buf);
+    const ws = (o, str) => { for (let i = 0; i < str.length; i++) dv.setUint8(o + i, str.charCodeAt(i)); };
+    ws(0, "RIFF"); dv.setUint32(4, 36 + n * 2, true); ws(8, "WAVE"); ws(12, "fmt ");
+    dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 1, true);
+    dv.setUint32(24, sr, true); dv.setUint32(28, sr * 2, true); dv.setUint16(32, 2, true); dv.setUint16(34, 16, true);
+    ws(36, "data"); dv.setUint32(40, n * 2, true);       // Nutzdaten bleiben null = Stille
+    return URL.createObjectURL(new Blob([buf], { type: "audio/wav" }));
+  }
+  function unlockMedia() {
+    ensure();                                            // WebAudio-Context im Gestus fortsetzen …
+    if (mediaUnlocked) return;
+    mediaUnlocked = true;
+    try { const a = new Audio(silentWavUri()); a.play().catch(() => {}); } catch (_) {}  // … und HTML-Audio freispielen
+  }
   function tone(freq, t0, dur, type = "sine", vol = 0.2, glide = 0) {
     if (!ensure()) return;
     const o = ctx.createOscillator(), g = ctx.createGain();
@@ -46,6 +65,7 @@ const SFX = (() => {
     unlock() { [523, 659, 784, 1046, 1318].forEach((f, i) => tone(f, i * 0.11, 0.3, "triangle", 0.15)); },
     boardOpen() { tone(220, 0, 0.5, "sawtooth", 0.06, 440); tone(440, 0.15, 0.4, "triangle", 0.1); },
     rank() { [523, 659, 784, 1046, 784, 1046, 1318].forEach((f, i) => tone(f, i * 0.13, 0.34, "triangle", 0.16)); },
+    unlockMedia,
     toggle() { muted = !muted; return !muted; },
     get muted() { return muted; },
   };
@@ -103,6 +123,7 @@ export function showJoinScreen(onStart) {
   $("join-screen").classList.remove("hidden");
   $("join-start").onclick = () => {
     const name = ($("join-name").value || "").trim() || "Ermittler";
+    SFX.unlockMedia();                                   // iOS: Audio im ersten Klick-Gestus freischalten (im SFX-Objekt exported!)
     SFX.click();
     onStart(name);
   };

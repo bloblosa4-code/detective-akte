@@ -19,6 +19,8 @@ export function initGame(THREE, renderer, scene, camera, models, world, template
     others: {},                             // pid -> {ch, tx, tz, tyaw}
     dialog: null,                           // {npc, idx}
     moveTarget: null,
+    joy: { x: 0, y: 0 },               // Joystick-Vektor von touch.js (x rechts+, y unten+)
+    actKind: null,                     // Kontext der Touch-Aktions-Taste: npc|clue|board|advance|null
     zoom: 12, zoomTarget: 12,
     az: 0, azTarget: 0,
     camTarget: new THREE.Vector3(SPAWN.x, 1.1, SPAWN.z),
@@ -66,7 +68,7 @@ export function initGame(THREE, renderer, scene, camera, models, world, template
     const k = e.key.toLowerCase();
     keys.add(k);
     if (k === " " || k === "e") { e.preventDefault(); handleInteract(); }
-    if (k === "escape") UI.hideClueCard();
+    if (k === "escape") closeClue();
     if (k === "h") UI.showHelp($("help-overlay").classList.contains("hidden"));
   });
   window.addEventListener("keyup", e => keys.delete(e.key.toLowerCase()));
@@ -139,13 +141,28 @@ export function initGame(THREE, renderer, scene, camera, models, world, template
     if (keys.has("s") || keys.has("arrowdown")) { ix -= f.x; iz -= f.z; }
     if (keys.has("d") || keys.has("arrowright")) { ix += r.x; iz += r.z; }
     if (keys.has("a") || keys.has("arrowleft")) { ix -= r.x; iz -= r.z; }
-    const hasKeys = ix !== 0 || iz !== 0;
+    let hasKeys = ix !== 0 || iz !== 0;
+
+    // Digitaler Joystick (Touch): kamera-relativ, mit analoger Geschwindigkeit
+    let joyScale = 1;
+    if (!hasKeys && G.joy) {
+      const jm = Math.hypot(G.joy.x, G.joy.y);
+      if (jm > 0.18) {                                 // Deadzone gegen Zittern
+        hasKeys = true;                                // manuelle Steuerung -> Tap-Bewegung loeschen
+        let jx = f.x * -G.joy.y + r.x * G.joy.x;       // Joystick nach oben = vorwaerts
+        let jz = f.z * -G.joy.y + r.z * G.joy.x;
+        const jl = Math.hypot(jx, jz);
+        if (jl > 1) { jx /= jl; jz /= jl; }            // Diagonal bleibt gleich schnell
+        ix += jx; iz += jz;
+        joyScale = Math.min(1, jm * 1.25);             // sanftes Anfahren wie am Tastatur-Gamepad
+      }
+    }
     if (hasKeys) G.moveTarget = null;
 
     let mx = 0, mz = 0;
     if (hasKeys) {
       const l = Math.hypot(ix, iz);
-      mx = ix / l; mz = iz / l;
+      mx = ix / l * joyScale; mz = iz / l * joyScale;   // Normierte Richtung mal Joystick-Neigung
     } else if (G.moveTarget) {
       const dx = G.moveTarget.x - px, dz = G.moveTarget.z - pz;
       const d = Math.hypot(dx, dz);
@@ -448,17 +465,24 @@ export function initGame(THREE, renderer, scene, camera, models, world, template
 
   // ---------- Prompt ----------
   const promptEl = document.getElementById("prompt");
+  const isTouchUI = () => document.body.classList.contains("touch");
   function updatePrompt() {
+    // Zustand fuer die Touch-Aktions-Taste (gilt auch ausserhalb des Prompts)
+    G.actKind = G.phase === "dialog" ? "advance" : (interactTarget ? interactTarget.type : null);
     if (G.phase !== "explore" || !interactTarget) { promptEl.classList.add("hidden"); return; }
     promptEl.classList.remove("hidden");
-    if (interactTarget.type === "npc") promptEl.textContent = `E — Sprechen mit ${interactTarget.ref.data.name}`;
-    else if (interactTarget.type === "clue") promptEl.textContent = "E — Durchsuchen";
+    const key = isTouchUI() ? "" : "E — ";              // auf Touch zeigt die Aktions-Taste das Kommando
+    if (interactTarget.type === "npc") promptEl.textContent = `${key}Sprechen mit ${interactTarget.ref.data.name}`;
+    else if (interactTarget.type === "clue") promptEl.textContent = `${key}Durchsuchen`;
     else {
       promptEl.textContent = G.found.size >= CLUE_THRESHOLD
-        ? "E — Fallbrett konsultieren"
+        ? `${key}Fallbrett konsultieren`
         : `Fallbrett gesperrt (${G.found.size}/${CLUE_THRESHOLD} Hinweise)`;
     }
   }
+
+  // Hinweis-Karte schliessen und in den Explore-Zuruecksetzen (sonst blockiert das Spiel)
+  function closeClue() { UI.hideClueCard(); if (G.phase === "clue") G.phase = "explore"; }
 
   // ---------- Haupt-Schleife ----------
   const clock = new THREE.Clock();
@@ -529,6 +553,8 @@ export function initGame(THREE, renderer, scene, camera, models, world, template
       return j;
     },
     teleport(x, z) { px = x; pz = z; G.moveTarget = null; }, // Debug/Test
+    interact() { if (G.started) handleInteract(); },          // fuer die Touch-Aktions-Taste
+    closeClue,                                                 // Hinweis-Karte schliessen + Phase zuruecksetzen
     G,
   };
 }
