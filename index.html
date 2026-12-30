@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Die Verschwörung — 3D-Detektivspiel</title>
+<style>
+  :root {
+    --gold: #ffd24a; --gold-dim: #c9a86a; --ink: #17100a;
+    --panel: rgba(22, 15, 8, 0.88); --panel-border: rgba(212, 175, 55, 0.55);
+    --text: #f0e6d2;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 100%; height: 100%; overflow: hidden; background: #120c07; }
+  body { font-family: Georgia, "Times New Roman", serif; color: var(--text); }
+  .hidden { display: none !important; }
+  #scene { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+
+  /* ---------- Join-Screen ---------- */
+  #join-screen {
+    position: fixed; inset: 0; z-index: 50; display: flex; align-items: center; justify-content: center;
+    background: radial-gradient(ellipse at 50% 35%, #2a1d10 0%, #120c07 70%);
+  }
+  .join-card {
+    width: min(480px, 92vw); padding: 40px 36px; text-align: center;
+    background: var(--panel); border: 1px solid var(--panel-border); border-radius: 6px;
+    box-shadow: 0 0 60px rgba(0,0,0,0.7), inset 0 0 40px rgba(212,175,55,0.05);
+  }
+  .join-card h1 { font-size: 34px; letter-spacing: 3px; color: var(--gold); text-shadow: 0 2px 12px rgba(255,210,74,0.35); }
+  .join-card .subtitle { margin: 8px 0 26px; color: var(--gold-dim); font-style: italic; font-size: 15px; }
+  .join-card input {
+    width: 100%; padding: 12px 14px; margin-bottom: 14px; font-family: inherit; font-size: 16px;
+    color: var(--text); background: rgba(0,0,0,0.4); border: 1px solid var(--panel-border); border-radius: 4px; outline: none;
+  }
+  .join-card input:focus { border-color: var(--gold); }
+  .btn {
+    display: inline-block; padding: 11px 26px; font-family: inherit; font-size: 16px; letter-spacing: 1px;
+    color: var(--ink); background: linear-gradient(180deg, #ffe08a, #d4af37); border: none; border-radius: 4px;
+    cursor: pointer; box-shadow: 0 2px 10px rgba(212,175,55,0.35);
+  }
+  .btn:hover { filter: brightness(1.08); }
+  #join-bar { height: 6px; margin-top: 22px; background: rgba(0,0,0,0.5); border-radius: 3px; overflow: hidden; }
+  #join-bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #8a6d2f, var(--gold)); transition: width .2s; }
+  #join-status { margin-top: 10px; font-size: 13px; color: var(--gold-dim); min-height: 18px; }
+  .join-hint { margin-top: 18px; font-size: 12.5px; color: #9a8a70; line-height: 1.7; }
+  .join-hint b { color: var(--gold-dim); }
+
+  /* ---------- HUD ---------- */
+  #hud { position: fixed; inset: 0; z-index: 10; pointer-events: none; }
+  #hud > * { pointer-events: auto; }
+  #hud-left {
+    position: absolute; top: 14px; left: 14px; display: flex; align-items: center; gap: 12px;
+    padding: 10px 16px; background: var(--panel); border: 1px solid var(--panel-border); border-radius: 6px;
+  }
+  #badge {
+    width: 46px; height: 46px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+    font-size: 24px; background: radial-gradient(circle at 35% 30%, #3a2c1a, #1c130a);
+    border: 2px solid var(--gold-dim); box-shadow: 0 0 12px rgba(212,175,55,0.25);
+  }
+  #rank-label { font-size: 11px; letter-spacing: 2px; color: var(--gold-dim); }
+  #rank-name { font-size: 15px; color: var(--gold); letter-spacing: 1px; margin: 2px 0 5px; }
+  #rank-bar { width: 150px; height: 5px; background: rgba(0,0,0,0.55); border-radius: 3px; overflow: hidden; }
+  #rank-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #8a6d2f, var(--gold)); transition: width .5s; }
+
+  #hud-right { position: absolute; top: 14px; right: 14px; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+  #clue-counter {
+    padding: 8px 16px; font-size: 17px; letter-spacing: 2px; color: var(--gold);
+    background: var(--panel); border: 1px solid var(--panel-border); border-radius: 6px;
+  }
+  #clue-counter.ready { box-shadow: 0 0 18px rgba(255,210,74,0.5); border-color: var(--gold); }
+  #akte-btn {
+    padding: 7px 16px; font-family: inherit; font-size: 14px; letter-spacing: 1px; cursor: pointer;
+    color: var(--text); background: var(--panel); border: 1px solid var(--panel-border); border-radius: 6px;
+  }
+  #akte-btn:hover { border-color: var(--gold); color: var(--gold); }
+  #minimap { background: rgba(20,14,8,0.85); border: 1px solid var(--panel-border); border-radius: 4px; }
+  #btn-row { display: flex; gap: 6px; }
+  #btn-row button {
+    width: 34px; height: 34px; font-size: 16px; cursor: pointer; border-radius: 4px;
+    background: var(--panel); border: 1px solid var(--panel-border); color: var(--text);
+  }
+
+  /* ---------- Interaktions-Prompt ---------- */
+  #prompt {
+    position: absolute; bottom: 148px; left: 50%; transform: translateX(-50%);
+    padding: 9px 22px; font-size: 15px; letter-spacing: 1px; color: var(--gold);
+    background: var(--panel); border: 1px solid var(--panel-border); border-radius: 20px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.6); white-space: nowrap;
+  }
+
+  /* ---------- Dialogleiste ---------- */
+  #dialog-bar {
+    position: absolute; bottom: 22px; left: 50%; transform: translateX(-50%);
+    width: min(760px, 94vw); display: flex; gap: 16px; align-items: stretch;
+    padding: 14px 18px; background: var(--panel); border: 1px solid var(--panel-border); border-radius: 8px;
+    box-shadow: 0 6px 30px rgba(0,0,0,0.7); cursor: pointer;
+  }
+  #dialog-portrait {
+    width: 84px; height: 84px; object-fit: cover; border-radius: 6px; flex-shrink: 0;
+    border: 1px solid var(--panel-border); background: #000;
+  }
+  #dialog-right { flex: 1; display: flex; flex-direction: column; }
+  #dialog-name { font-size: 14px; letter-spacing: 2px; color: var(--gold); margin-bottom: 6px; }
+  #dialog-text { font-size: 16.5px; line-height: 1.5; min-height: 50px; }
+  #dialog-hint { margin-top: 8px; text-align: right; font-size: 12px; color: var(--gold-dim); letter-spacing: 1px; }
+
+  /* ---------- Toasts ---------- */
+  #toasts { position: absolute; top: 70px; left: 50%; transform: translateX(-50%); display: flex; flex-direction: column; gap: 8px; align-items: center; }
+  .toast {
+    padding: 9px 20px; font-size: 14px; background: var(--panel); border: 1px solid var(--panel-border);
+    border-radius: 20px; opacity: 0; transform: translateY(-8px); transition: all .35s; max-width: 80vw; text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translateY(0); }
+
+  /* ---------- Modale ---------- */
+  .overlay {
+    position: fixed; inset: 0; z-index: 30; display: flex; align-items: center; justify-content: center;
+    background: rgba(8, 5, 2, 0.82);
+  }
+  .modal {
+    width: min(560px, 94vw); max-height: 88vh; overflow-y: auto; padding: 28px;
+    background: linear-gradient(180deg, #241810, #17100a); border: 2px solid var(--gold-dim); border-radius: 8px;
+    box-shadow: 0 0 50px rgba(0,0,0,0.8), inset 0 0 30px rgba(212,175,55,0.06);
+  }
+  .modal h2 { color: var(--gold); letter-spacing: 2px; font-size: 20px; margin-bottom: 14px; text-align: center; }
+  .modal .close-row { text-align: center; margin-top: 18px; }
+
+  /* Hinweis-Karte */
+  #clue-img { width: 100%; aspect-ratio: 16/9; object-fit: cover; border-radius: 4px; margin-bottom: 14px; background: #0d0906; border: 1px solid rgba(212,175,55,0.3); }
+  #clue-title { font-size: 18px; color: var(--gold); margin-bottom: 10px; }
+  #clue-text { font-size: 15px; line-height: 1.6; color: var(--text); }
+  #clue-audio-btn {
+    margin-top: 16px; padding: 8px 18px; font-family: inherit; font-size: 14px; cursor: pointer;
+    background: rgba(0,0,0,0.4); color: var(--gold-dim); border: 1px solid var(--panel-border); border-radius: 4px;
+  }
+
+  /* Akte */
+  #akte-overlay .modal { width: min(860px, 96vw); }
+  #akte-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .akte-slot { padding: 14px; border-radius: 6px; border: 1px solid rgba(212,175,55,0.25); background: rgba(0,0,0,0.3); }
+  .akte-slot.found { border-color: var(--gold-dim); box-shadow: inset 0 0 20px rgba(212,175,55,0.07); }
+  .akte-slot.locked { opacity: 0.55; text-align: center; }
+  .akte-num { font-size: 12px; color: var(--gold-dim); letter-spacing: 1px; margin-bottom: 6px; }
+  .akte-name { font-size: 14.5px; color: var(--gold); margin-bottom: 8px; }
+  .akte-text { font-size: 12.5px; line-height: 1.55; color: #cbbfa8; }
+
+  /* Fallbrett */
+  #board-overlay .modal { width: min(880px, 96vw); }
+  #board-timer { height: 8px; background: rgba(0,0,0,0.5); border-radius: 4px; overflow: hidden; margin-bottom: 20px; }
+  #board-timer-fill { height: 100%; width: 100%; background: linear-gradient(90deg, #8a1f1f, #ff6b4a); }
+  .board-q { margin-bottom: 22px; }
+  .board-qtext { font-size: 16px; color: var(--gold); margin-bottom: 10px; }
+  .board-options { display: grid; gap: 8px; }
+  .board-opt {
+    padding: 11px 14px; text-align: left; font-family: inherit; font-size: 14px; line-height: 1.45; cursor: pointer;
+    color: var(--text); background: rgba(0,0,0,0.35); border: 1px solid rgba(212,175,55,0.3); border-radius: 5px;
+  }
+  .board-opt:hover:not(:disabled) { border-color: var(--gold); background: rgba(212,175,55,0.08); }
+  .board-opt:disabled { opacity: 0.55; cursor: default; }
+  .board-opt.picked { border-color: var(--gold); color: var(--gold); opacity: 1; }
+
+  /* Rang-Screen */
+  #rank-overlay .modal { text-align: center; width: min(520px, 94vw); }
+  #rank-title { font-size: 30px; color: var(--gold); letter-spacing: 3px; text-shadow: 0 0 24px rgba(255,210,74,0.4); margin-bottom: 8px; }
+  #rank-sub { color: var(--gold-dim); font-size: 14px; margin-bottom: 20px; }
+  .rank-row { display: flex; align-items: center; gap: 10px; padding: 9px 14px; border-bottom: 1px solid rgba(212,175,55,0.15); font-size: 15px; }
+  .rank-row.me { background: rgba(212,175,55,0.1); border-radius: 4px; }
+  .rank-dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+  .rank-pname { flex: 1; text-align: left; }
+  .rank-pcorrect { color: var(--gold-dim); }
+
+  /* Hilfe */
+  #help-overlay .modal { width: min(480px, 94vw); }
+  .help-row { display: flex; justify-content: space-between; gap: 14px; padding: 7px 2px; border-bottom: 1px solid rgba(212,175,55,0.12); font-size: 14.5px; }
+  .help-key { color: var(--gold); font-family: monospace; font-size: 13.5px; white-space: nowrap; }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "./assets/vendor/three.module.js",
+    "three/addons/": "./assets/vendor/addons/"
+  }
+}
+</script>
+</head>
+<body>
+<canvas id="scene"></canvas>
+
+<!-- HUD -->
+<div id="hud" class="hidden">
+  <div id="hud-left">
+    <div id="badge">🕵️</div>
+    <div>
+      <div id="rank-label">RANG:</div>
+      <div id="rank-name">ZEUGENANWÄRTER</div>
+      <div id="rank-bar"><div id="rank-fill"></div></div>
+    </div>
+  </div>
+  <div id="hud-right">
+    <div id="clue-counter">CLUES: 0/9</div>
+    <button id="akte-btn">📁 Die Akte</button>
+    <canvas id="minimap" width="176" height="106"></canvas>
+    <div id="btn-row">
+      <button id="sound-btn" title="Ton an/aus">🔊</button>
+      <button id="help-btn" title="Hilfe (H)">❓</button>
+    </div>
+  </div>
+  <div id="prompt" class="hidden"></div>
+  <div id="dialog-bar" class="hidden">
+    <img id="dialog-portrait" alt="Portrait">
+    <div id="dialog-right">
+      <div id="dialog-name"></div>
+      <div id="dialog-text"></div>
+      <div id="dialog-hint">SPACE / Klick — Weiter ▸</div>
+    </div>
+  </div>
+  <div id="toasts"></div>
+</div>
+
+<!-- Hinweis-Karte -->
+<div id="clue-card" class="overlay hidden">
+  <div class="modal">
+    <img id="clue-img" alt="">
+    <div id="clue-title"></div>
+    <div id="clue-text"></div>
+    <div class="close-row">
+      <button id="clue-audio-btn">🔊 Vorlesen</button>
+      <button id="clue-close" class="btn" style="margin-left:10px">Schließen</button>
+    </div>
+  </div>
+</div>
+
+<!-- Akte -->
+<div id="akte-overlay" class="overlay hidden">
+  <div class="modal">
+    <h2>DIE DETEKTIV-AKTE</h2>
+    <div id="akte-grid"></div>
+    <div class="close-row"><button id="akte-close" class="btn">Schließen</button></div>
+  </div>
+</div>
+
+<!-- Fallbrett -->
+<div id="board-overlay" class="overlay hidden">
+  <div class="modal">
+    <h2>DAS FALLBRETT</h2>
+    <div id="board-timer"><div id="board-timer-fill"></div></div>
+    <div id="board-questions"></div>
+  </div>
+</div>
+
+<!-- Rang -->
+<div id="rank-overlay" class="overlay hidden">
+  <div class="modal">
+    <h2>DER FALL IST GELÖST</h2>
+    <div id="rank-title"></div>
+    <div id="rank-sub"></div>
+    <div id="rank-list"></div>
+    <div class="close-row"><button id="rank-reset" class="btn">Neue Ermittlung starten</button></div>
+  </div>
+</div>
+
+<!-- Hilfe -->
+<div id="help-overlay" class="overlay hidden">
+  <div class="modal">
+    <h2>STEUERUNG</h2>
+    <div class="help-row"><span>Bewegen</span><span class="help-key">WASD / Pfeile / Klick</span></div>
+    <div class="help-row"><span>Interagieren</span><span class="help-key">E / Leertaste</span></div>
+    <div class="help-row"><span>Zoom</span><span class="help-key">Mausrad</span></div>
+    <div class="help-row"><span>Kamera schwenken</span><span class="help-key">Q / E</span></div>
+    <div class="help-row"><span>Akte öffnen</span><span class="help-key">📁-Button</span></div>
+    <div class="help-row"><span>Ton an/aus</span><span class="help-key">🔊-Button</span></div>
+    <div class="help-row"><span>Hilfe</span><span class="help-key">H</span></div>
+    <div class="close-row"><button id="help-close" class="btn">Verstanden</button></div>
+  </div>
+</div>
+
+<!-- Join-Screen -->
+<div id="join-screen">
+  <div class="join-card">
+    <h1>DIE VERSCHWÖRUNG</h1>
+    <div class="subtitle">Ein Detektivfall aus drei Jahrhunderten — 1717 bis 1919</div>
+    <input id="join-name" maxlength="20" placeholder="Dein Ermittler-Name …" autocomplete="off">
+    <button id="join-start" class="btn">Ermittlung starten</button>
+    <div id="join-bar"><div id="join-bar-fill"></div></div>
+    <div id="join-status">Lade die Akte …</div>
+    <div class="join-hint">
+      Sprich mit <b>4 Zeugen</b>, sammle <b>9 Hinweise</b> und enthülle am <b>Fallbrett</b>,<br>
+      warum die Freimaurer seit drei Jahrhunderten als Sündenböcke dienen.
+    </div>
+  </div>
+</div>
+
+<script type="module" src="assets/client/main.js"></script>
+</body>
+</html>
