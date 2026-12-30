@@ -4,7 +4,7 @@ import json, os, queue, threading, time, uuid
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import urlparse, parse_qs
 
-PORT = 8792
+PORT = int(os.environ.get("PORT", 8792))
 BASE = os.path.dirname(os.path.abspath(__file__))
 ASSETS_DIR = os.path.join(BASE, "assets")
 MAX_PLAYERS = 4
