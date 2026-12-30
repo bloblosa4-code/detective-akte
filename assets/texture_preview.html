@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Textur-Vorschau — Die Verschwörung</title>
+<style>
+  html, body { margin: 0; padding: 0; overflow: hidden; background: #0c0805; }
+  canvas { display: block; }
+  #label {
+    position: fixed; top: 8px; left: 8px; color: #e8d9b0; font: 12px monospace;
+    background: rgba(0,0,0,.55); padding: 4px 8px; border-radius: 4px; z-index: 2;
+  }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "./vendor/three.module.js",
+    "three/addons/": "./vendor/addons/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="label">Textur-Preview: parquet · vertafelung · teppich · pergament (Fallbrett 3×3)</div>
+<script type="module">
+import * as THREE from 'three';
+
+const renderer = new THREE.WebGLRenderer({ antialias: true });
+renderer.setSize(innerWidth, innerHeight);
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+document.body.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color(0x0c0805);
+
+const camera = new THREE.PerspectiveCamera(50, innerWidth / innerHeight, 0.1, 100);
+camera.position.set(0, 3.2, 9.5);
+camera.lookAt(0, 1.9, -1);
+
+// Licht wie im Spiel (warm, gedämpft)
+scene.add(new THREE.AmbientLight(0x5a4a3a, 1.4));
+const dir = new THREE.DirectionalLight(0xffe0b0, 2.2);
+dir.position.set(5, 8, 6);
+scene.add(dir);
+const warm = new THREE.PointLight(0xffb060, 1.2, 20);
+warm.position.set(0, 3, 2);
+scene.add(warm);
+
+const loader = new THREE.TextureLoader();
+let pending = 4;
+let parquetT = null, vertaT = null, teppichT = null, pergamentT = null;
+
+function done() {
+  if (--pending > 0) return;
+  build();
+  renderer.render(scene, camera);   // One-Shot: kein rAF nötig
+  window.__done = true;
+}
+function load(url, cb) {
+  loader.load(url, t => {
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.anisotropy = 4;
+    cb(t);
+    done();
+  }, undefined, () => done());
+}
+
+// Materialien mit denselben Repeat-Einstellungen wie world.js
+const floorMat = new THREE.MeshStandardMaterial({ color: 0x8a6a45, roughness: 0.9 });
+const wallMat  = new THREE.MeshStandardMaterial({ color: 0x6a4a2e, roughness: 0.95 });
+const carpetMat= new THREE.MeshStandardMaterial({ color: 0x7a1f1f, roughness: 0.95 });
+const cardMat  = new THREE.MeshStandardMaterial({ color: 0xffffff, roughness: 0.85 });
+const corkMat  = new THREE.MeshStandardMaterial({ color: 0x7a4a22, roughness: 1.0 });
+
+function build() {
+  // Boden: Parkett, repeat 10×6 wie im Spiel
+  if (parquetT) { parquetT.repeat.set(10, 6); floorMat.map = parquetT; floorMat.color.set(0xffffff); }
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(24, 16), floorMat);
+  floor.rotation.x = -Math.PI / 2;
+  scene.add(floor);
+
+  // Rückwand: Vertäfelung
+  if (vertaT) { vertaT.repeat.set(6, 1.5); wallMat.map = vertaT; wallMat.color.set(0xffffff); }
+  const backWall = new THREE.Mesh(new THREE.PlaneGeometry(24, 5), wallMat);
+  backWall.position.set(0, 2.5, -6);
+  scene.add(backWall);
+  // Seitliche Wände
+  const leftWall = new THREE.Mesh(new THREE.PlaneGeometry(16, 5), wallMat.clone());
+  if (vertaT) { leftWall.material.map = vertaT.clone(); leftWall.material.map.repeat.set(4, 1.5); leftWall.material.color.set(0xffffff); }
+  leftWall.rotation.y = Math.PI / 2;
+  leftWall.position.set(-12, 2.5, -2);
+  scene.add(leftWall);
+  const rightWall = leftWall.clone();
+  rightWall.rotation.y = -Math.PI / 2;
+  rightWall.position.set(12, 2.5, -2);
+  scene.add(rightWall);
+
+  // Teppich: Läufer 1.7 × 8, repeat 1×3.5 (im Spiel 1×4 auf 9.5 Länge)
+  if (teppichT) { teppichT.repeat.set(1, 3.5); carpetMat.map = teppichT; carpetMat.color.set(0xffffff); }
+  const carpet = new THREE.Mesh(new THREE.BoxGeometry(1.7, 0.02, 8), carpetMat);
+  carpet.position.set(0, 0.012, 1);
+  scene.add(carpet);
+
+  // Fallbrett: Korkwand + 9 Pergament-Karten (3×3) wie im Spiel
+  const board = new THREE.Mesh(new THREE.BoxGeometry(4.6, 2.8, 0.08), corkMat);
+  board.position.set(0, 2.6, -5.9);
+  scene.add(board);
+  const frame = new THREE.Mesh(new THREE.BoxGeometry(4.9, 3.1, 0.05),
+    new THREE.MeshStandardMaterial({ color: 0x3a2415, roughness: 0.9 }));
+  frame.position.set(0, 2.6, -5.95);
+  scene.add(frame);
+
+  if (pergamentT) { cardMat.map = pergamentT; cardMat.color.set(0xffffff); }
+  const xs = [-1.4, 0, 1.4], ys = [1.8, 2.6, 3.4];
+  const cardPos = [];
+  let seed = 7;
+  const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+  for (const y of ys) for (const x of xs) {
+    const card = new THREE.Mesh(new THREE.PlaneGeometry(0.66, 0.84), cardMat);
+    card.position.set(x, y, -5.84);
+    card.rotation.z = (rnd() - 0.5) * 0.24;   // leicht schief wie im Spiel
+    scene.add(card);
+    cardPos.push(new THREE.Vector3(x, y, -5.83));
+  }
+  // Rote Fäden zwischen Karten (Detektiv-Ästhetik)
+  const lineMat = new THREE.LineBasicMaterial({ color: 0xb03030 });
+  for (let i = 0; i < cardPos.length - 1; i++) {
+    const g = new THREE.BufferGeometry().setFromPoints([cardPos[i], cardPos[i + 1]]);
+    scene.add(new THREE.Line(g, lineMat));
+  }
+}
+
+load('./textures/parquet.png',    t => parquetT = t);
+load('./textures/vertafelung.png',t => vertaT = t);
+load('./textures/teppich.png',    t => teppichT = t);
+load('./textures/pergament.png',  t => pergamentT = t);
+</script>
+</body>
+</html>
